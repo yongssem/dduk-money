@@ -12,95 +12,213 @@ html,body{
   font-family:'Pretendard',-apple-system,sans-serif;
   background:#FFFFFF;
   color:#191919;
-  overflow:hidden;
   -webkit-tap-highlight-color:transparent;
 }
 .app{
   max-width:420px;
   margin:0 auto;
-  height:100%;
+  min-height:100%;
   display:flex;
   flex-direction:column;
   position:relative;
-  overflow:hidden;
 }
 
-/* Top yellow zone */
-.top-zone{
+/* ===== STEP 1: 입력 화면 ===== */
+.input-screen{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 28px;
+  padding-bottom:60px;
+  transition:opacity 0.4s, transform 0.4s;
+}
+.input-screen.hide{
+  opacity:0;
+  transform:scale(0.95);
+  pointer-events:none;
+  position:absolute;
+  inset:0;
+}
+.input-header{
+  text-align:center;
+  margin-bottom:48px;
+}
+.input-header h1{
+  font-size:28px;
+  font-weight:800;
+  color:#191919;
+  margin-bottom:8px;
+}
+.input-header p{
+  font-size:15px;
+  color:#999;
+  font-weight:400;
+}
+.input-row{
+  display:flex;
+  gap:12px;
+  margin-bottom:20px;
+}
+.input-field{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.input-field label{
+  font-size:13px;
+  color:#999;
+  font-weight:500;
+}
+.input-box{
+  width:100%;
+  padding:16px 16px;
+  border:2px solid #E8E8E8;
+  border-radius:14px;
+  font-size:17px;
+  font-weight:600;
+  font-family:'Pretendard',sans-serif;
+  color:#191919;
+  outline:none;
+  transition:border-color 0.2s, background 0.2s;
+  background:#FAFAFA;
+}
+.input-box:focus{border-color:#FEE500;background:#FFF}
+.input-box::placeholder{color:#CCC;font-weight:400;font-size:15px}
+.input-box.error{border-color:#FF4444;animation:shakeIt 0.4s ease}
+
+.quick-row{
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+.quick-chip{
+  flex:1;
+  padding:10px 0;
+  border-radius:10px;
+  border:1.5px solid #E8E8E8;
+  background:#FAFAFA;
+  color:#666;
+  font-size:13px;
+  font-weight:600;
+  font-family:'Pretendard',sans-serif;
+  cursor:pointer;
+  transition:all 0.15s;
+  text-align:center;
+}
+.quick-chip:active{background:#FEE500;color:#191919;border-color:#FEE500}
+
+.magic-btn{
+  width:100%;
+  padding:18px 0;
+  border-radius:14px;
+  border:none;
   background:#FEE500;
-  padding:0 0 32px;
+  font-size:18px;
+  font-weight:800;
+  color:#191919;
+  font-family:'Pretendard',sans-serif;
+  cursor:pointer;
+  margin-top:28px;
+  transition:all 0.15s;
+  letter-spacing:-0.3px;
+}
+.magic-btn:active{background:#E6CF00;transform:scale(0.97)}
+
+/* ===== STEP 2: 결과 통장 화면 ===== */
+.result-screen{
+  display:none;
+  flex-direction:column;
+  min-height:100%;
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 0.6s, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.result-screen.show{
+  display:flex;
+  opacity:1;
+  transform:translateY(0);
+}
+
+.result-top{
+  background:#FEE500;
+  padding:120px 0 36px;
   flex-shrink:0;
 }
-
-/* Nav bar */
-.nav-bar{
+.result-bank-row{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:14px 16px 12px;
+  padding:0 20px;
+  margin-bottom:28px;
 }
-.nav-bar svg{width:24px;height:24px;cursor:pointer}
-.nav-title{font-size:17px;font-weight:700;color:#191919}
-
-/* Account info */
-.account-info{
-  text-align:center;
-  padding:12px 20px 0;
+.result-bank-name{
+  font-size:15px;
+  font-weight:600;
+  color:#191919;
+  display:flex;
+  align-items:center;
+  gap:6px;
 }
-.account-number{
-  font-size:14px;
+.bank-dot{
+  width:8px;height:8px;
+  background:#191919;
+  border-radius:50%;
+  display:inline-block;
+}
+.result-account-num{
+  font-size:13px;
   color:#5A5A5A;
-  margin-bottom:10px;
   letter-spacing:0.5px;
 }
-.balance-main{
-  font-size:42px;
+.result-info{
+  text-align:center;
+  padding:0 20px;
+}
+.result-name{
+  font-size:16px;
+  color:#5A5A5A;
+  font-weight:500;
+  margin-bottom:12px;
+}
+.result-balance{
+  font-size:44px;
   font-weight:800;
   color:#191919;
   letter-spacing:-1.5px;
-  margin-bottom:2px;
-  min-height:52px;
-  transition:all 0.3s;
+  min-height:56px;
 }
-.balance-main.boom{animation:shakeIt 0.5s ease}
+.result-balance.boom{animation:shakeIt 0.5s ease}
 
-/* Action buttons */
-.action-btns{
+.result-actions{
   display:flex;
   gap:12px;
-  padding:24px 24px 0;
+  padding:28px 24px 0;
 }
-.action-btn{
+.result-action-btn{
   flex:1;
-  padding:16px 0;
+  padding:14px 0;
   border-radius:12px;
   border:none;
-  font-size:16px;
+  font-size:15px;
   font-weight:600;
   font-family:'Pretendard',sans-serif;
   cursor:pointer;
   transition:all 0.15s;
 }
-.action-btn:active{transform:scale(0.97)}
-.btn-transfer{background:#FFFFFF;color:#191919}
-.btn-magic{background:#191919;color:#FEE500;position:relative;overflow:hidden}
-.btn-magic::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at center,rgba(254,229,0,0.15) 0%,transparent 70%);
-  opacity:0;transition:opacity 0.3s;
-}
-.btn-magic:hover::after{opacity:1}
+.result-action-btn:active{transform:scale(0.97)}
+.btn-again{background:#191919;color:#FEE500}
+.btn-reset{background:#FFF;color:#191919}
 
 /* Bottom white zone */
-.bottom-zone{
+.result-bottom{
   flex:1;
-  background:#FFFFFF;
+  background:#FFF;
   display:flex;
   flex-direction:column;
   overflow:hidden;
 }
-
-/* Filter bar */
 .filter-bar{
   display:flex;
   justify-content:space-between;
@@ -112,7 +230,6 @@ html,body{
 .filter-right{font-size:13px;color:#999;display:flex;align-items:center;gap:2px}
 .filter-right svg{width:14px;height:14px;stroke:#999}
 
-/* History */
 .history-list{
   flex:1;
   overflow-y:auto;
@@ -134,16 +251,8 @@ html,body{
 .hi-right{text-align:right;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
 .hi-amount{font-size:16px;font-weight:700}
 .hi-amount.plus{color:#3182F6}
-.hi-amount.minus{color:#191919}
 .hi-balance{font-size:13px;color:#999;font-weight:400}
-.no-history{
-  text-align:center;
-  padding:48px 0;
-  color:#CCCCCC;
-  font-size:14px;
-}
 
-/* Footer */
 .footer{
   padding:12px 0 20px;
   text-align:center;
@@ -153,144 +262,64 @@ html,body{
 }
 .footer a{color:#CCC;text-decoration:none}
 
-/* Modal overlay */
-.modal-overlay{
-  position:fixed;inset:0;
-  background:rgba(0,0,0,0.45);
-  z-index:200;
-  display:none;
-  align-items:flex-end;
-  justify-content:center;
-}
-.modal-overlay.show{display:flex}
-.modal{
-  background:#FFF;
-  border-radius:24px 24px 0 0;
-  width:100%;
-  max-width:420px;
-  padding:28px 24px 32px;
-  transform:translateY(100%);
-  transition:transform 0.35s cubic-bezier(0.32,0.72,0,1);
-}
-.modal-overlay.show .modal{transform:translateY(0)}
-.modal-handle{
-  width:36px;height:4px;
-  background:#DDD;
-  border-radius:2px;
-  margin:0 auto 24px;
-}
-.modal h2{
-  font-size:20px;
-  font-weight:700;
-  margin-bottom:24px;
-  color:#191919;
-}
-.modal-field{margin-bottom:18px}
-.modal-field label{
-  display:block;
-  font-size:13px;
-  color:#999;
-  margin-bottom:8px;
-  font-weight:500;
-}
-.modal-input{
-  width:100%;
-  padding:14px 16px;
-  border:1.5px solid #E8E8E8;
-  border-radius:12px;
-  font-size:17px;
-  font-weight:600;
-  font-family:'Pretendard',sans-serif;
-  color:#191919;
-  outline:none;
-  transition:border-color 0.2s;
-  background:#FAFAFA;
-}
-.modal-input:focus{border-color:#FEE500;background:#FFF}
-.modal-input::placeholder{color:#CCC;font-weight:400;font-size:15px}
-.modal-input.error{border-color:#FF4444}
-
-/* Quick amount row in modal */
-.quick-row{
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-}
-.quick-chip{
-  flex:1;
-  padding:10px 0;
-  border-radius:8px;
-  border:1px solid #E8E8E8;
-  background:#FAFAFA;
-  color:#666;
-  font-size:13px;
-  font-weight:500;
-  font-family:'Pretendard',sans-serif;
-  cursor:pointer;
-  transition:all 0.15s;
-  text-align:center;
-}
-.quick-chip:active{background:#FEE500;color:#191919;border-color:#FEE500}
-
-.modal-submit{
-  width:100%;
-  padding:16px 0;
-  border-radius:12px;
-  border:none;
-  background:#FEE500;
-  font-size:17px;
-  font-weight:700;
-  color:#191919;
-  font-family:'Pretendard',sans-serif;
-  cursor:pointer;
-  margin-top:8px;
-  transition:all 0.15s;
-}
-.modal-submit:active{background:#E6CF00;transform:scale(0.98)}
-
-/* Fireworks */
+/* ===== Effects ===== */
 #fireworks{
   position:fixed;inset:0;
   pointer-events:none;
   z-index:300;
 }
-
-/* Multiplier popup */
 .mult-popup{
   position:fixed;
   top:45%;left:50%;
   transform:translate(-50%,-50%) scale(0);
-  font-size:80px;
+  font-size:90px;
   font-weight:900;
   color:#FEE500;
-  text-shadow:0 0 60px rgba(254,229,0,0.6),0 6px 30px rgba(0,0,0,0.3);
+  text-shadow:0 0 80px rgba(254,229,0,0.7),0 6px 40px rgba(0,0,0,0.3);
   z-index:301;
   pointer-events:none;
   opacity:0;
 }
-.mult-popup.show{animation:popBoom 1.3s cubic-bezier(0.34,1.56,0.64,1) forwards}
-@keyframes popBoom{
-  0%{transform:translate(-50%,-50%) scale(0) rotate(-10deg);opacity:0}
-  18%{transform:translate(-50%,-50%) scale(1.4) rotate(3deg);opacity:1}
-  35%{transform:translate(-50%,-50%) scale(0.9) rotate(-1deg);opacity:1}
-  50%{transform:translate(-50%,-50%) scale(1.05) rotate(0deg);opacity:1}
-  75%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
-  100%{transform:translate(-50%,-50%) scale(1.8) rotate(0deg);opacity:0}
-}
+.mult-popup.show{animation:popBoom 1.4s cubic-bezier(0.34,1.56,0.64,1) forwards}
 
-/* Coin rain */
 .coin{
   position:fixed;
   z-index:299;
   pointer-events:none;
   animation:coinDrop var(--dur,2s) ease-in forwards;
 }
+
+/* black overlay flash */
+.flash-overlay{
+  position:fixed;inset:0;
+  background:#000;
+  z-index:298;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.15s;
+}
+.flash-overlay.flash{
+  animation:flashAnim 0.8s ease forwards;
+}
+@keyframes flashAnim{
+  0%{opacity:0}
+  15%{opacity:0.7}
+  100%{opacity:0}
+}
+
+@keyframes popBoom{
+  0%{transform:translate(-50%,-50%) scale(0) rotate(-10deg);opacity:0}
+  18%{transform:translate(-50%,-50%) scale(1.5) rotate(3deg);opacity:1}
+  35%{transform:translate(-50%,-50%) scale(0.85) rotate(-1deg);opacity:1}
+  50%{transform:translate(-50%,-50%) scale(1.1) rotate(0deg);opacity:1}
+  75%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
+  100%{transform:translate(-50%,-50%) scale(2) rotate(0deg);opacity:0}
+}
 @keyframes coinDrop{
   0%{opacity:1;transform:translateY(-30px) rotate(0deg)}
   85%{opacity:1}
   100%{opacity:0;transform:translateY(100vh) rotate(540deg)}
 }
-
 @keyframes shakeIt{
   0%,100%{transform:translateX(0)}
   12%{transform:translateX(-10px)}
@@ -307,83 +336,83 @@ html,body{
 </head>
 <body>
 <div class="app">
-  <!-- Top yellow zone -->
-  <div class="top-zone">
-    <div class="nav-bar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span class="nav-title" id="accountTitle">뚝딱머니 통장</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+
+  <!-- STEP 1: 입력 화면 -->
+  <div class="input-screen" id="inputScreen">
+    <div class="input-header">
+      <h1>뚝딱! 돈이 7배로</h1>
+      <p>이름과 금액을 입력하면 마법이 일어납니다</p>
     </div>
-    <div class="account-info">
-      <div class="account-number">3333-01-7702394</div>
-      <div class="balance-main" id="balanceMain">0원</div>
+    <div class="input-row">
+      <div class="input-field">
+        <label>계좌주 성명</label>
+        <input type="text" class="input-box" id="nameInput" placeholder="이름 입력" autocomplete="off" maxlength="20">
+      </div>
+      <div class="input-field">
+        <label>보유 금액</label>
+        <input type="text" class="input-box" id="amountInput" placeholder="금액 입력" inputmode="numeric" autocomplete="off">
+      </div>
     </div>
-    <div class="action-btns">
-      <button class="action-btn btn-transfer" onclick="alert('이체하기는 지원하지 않습니다 😅')">이체하기</button>
-      <button class="action-btn btn-magic" onclick="openModal()">뚝딱 채우기</button>
+    <div class="quick-row">
+      <button class="quick-chip" onclick="addQuick(10000)">+1만</button>
+      <button class="quick-chip" onclick="addQuick(50000)">+5만</button>
+      <button class="quick-chip" onclick="addQuick(100000)">+10만</button>
+      <button class="quick-chip" onclick="addQuick(1000000)">+100만</button>
+    </div>
+    <button class="magic-btn" onclick="doMagic()">뚝딱! x7 채우기</button>
+  </div>
+
+  <!-- STEP 2: 결과 통장 화면 -->
+  <div class="result-screen" id="resultScreen">
+    <div class="result-top">
+      <div class="result-bank-row">
+        <div class="result-bank-name"><span class="bank-dot"></span>뚝딱뱅크</div>
+        <div class="result-account-num" id="accountNum"></div>
+      </div>
+      <div class="result-info">
+        <div class="result-name" id="resultName"></div>
+        <div class="result-balance" id="resultBalance">0원</div>
+      </div>
+      <div class="result-actions">
+        <button class="result-action-btn btn-again" onclick="doAgain()">한번 더 뚝딱!</button>
+        <button class="result-action-btn btn-reset" onclick="doReset()">처음으로</button>
+      </div>
+    </div>
+    <div class="result-bottom">
+      <div class="filter-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+        <div class="filter-right">
+          전체 · 최신순
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+      <div class="history-list" id="historyList"></div>
+      <div class="footer">
+        &copy; 2026 <a href="https://mumuclass.kr" target="_blank">무궁무진클래스</a> · 용쌤
+      </div>
     </div>
   </div>
 
-  <!-- Bottom white zone -->
-  <div class="bottom-zone">
-    <div class="filter-bar">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-      <div class="filter-right">
-        전체 · 최신순
-        <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-      </div>
-    </div>
-    <div class="history-list" id="historyList">
-      <div class="no-history">아직 거래 내역이 없습니다</div>
-    </div>
-    <div class="footer">
-      &copy; 2026 <a href="https://mumuclass.kr" target="_blank">무궁무진클래스</a> · 용쌤
-    </div>
-  </div>
-</div>
-
-<!-- Modal -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <h2>뚝딱 채우기 ✨</h2>
-    <div class="modal-field">
-      <label>보내는 사람</label>
-      <input type="text" class="modal-input" id="senderInput" placeholder="이름을 입력하세요" autocomplete="off" maxlength="20">
-    </div>
-    <div class="modal-field">
-      <label>입금액</label>
-      <input type="text" class="modal-input" id="amountInput" placeholder="얼마를 넣을까요?" inputmode="numeric" autocomplete="off">
-      <div class="quick-row">
-        <button class="quick-chip" onclick="setQuick(10000)">+1만</button>
-        <button class="quick-chip" onclick="setQuick(50000)">+5만</button>
-        <button class="quick-chip" onclick="setQuick(100000)">+10만</button>
-        <button class="quick-chip" onclick="setQuick(1000000)">+100만</button>
-      </div>
-    </div>
-    <button class="modal-submit" onclick="doMagic()">뚝딱! x7 채우기</button>
-  </div>
 </div>
 
 <!-- Effects -->
 <canvas id="fireworks"></canvas>
 <div class="mult-popup" id="multPopup">×7</div>
+<div class="flash-overlay" id="flashOverlay"></div>
 
 <script>
 const fmt=n=>n.toLocaleString('ko-KR');
 let balance=0;
-let history=[];
+let histData=[];
+let currentName='';
+let accountNumber='';
 
-// Modal
-function openModal(){
-  document.getElementById('modalOverlay').classList.add('show');
-  setTimeout(()=>document.getElementById('senderInput').focus(),400);
-}
-function closeModal(){
-  document.getElementById('modalOverlay').classList.remove('show');
-}
-function closeModalOutside(e){
-  if(e.target===e.currentTarget)closeModal();
+// 랜덤 계좌번호 생성
+function genAccount(){
+  const a=Math.floor(Math.random()*9000)+1000;
+  const b=String(Math.floor(Math.random()*100)).padStart(2,'0');
+  const c=Math.floor(Math.random()*9000000)+1000000;
+  return `${a}-${b}-${c}`;
 }
 
 // Input formatting
@@ -398,7 +427,7 @@ amtInp.addEventListener('input',function(){
 });
 amtInp.addEventListener('keydown',function(e){if(e.key==='Enter')doMagic()});
 
-function setQuick(n){
+function addQuick(n){
   const cur=parseInt(amtInp.value.replace(/[^0-9]/g,''))||0;
   const nv=Math.min(cur+n,9999999999);
   amtInp.value=fmt(nv);
@@ -445,21 +474,21 @@ function aLoop(){
 
 function rainCoins(){
   const em=['🪙','💰','✨','⭐','🌟','💛'];
-  for(let i=0;i<18;i++){
+  for(let i=0;i<20;i++){
     setTimeout(()=>{
       const c=document.createElement('div');
       c.className='coin';c.textContent=em[Math.floor(Math.random()*em.length)];
       c.style.left=Math.random()*100+'%';
       c.style.setProperty('--dur',(Math.random()*1.5+1.5)+'s');
-      c.style.fontSize=(Math.random()*14+20)+'px';
+      c.style.fontSize=(Math.random()*14+22)+'px';
       document.body.appendChild(c);
       setTimeout(()=>c.remove(),3500);
-    },i*90);
+    },i*80);
   }
 }
 
 function animBal(from,to,dur){
-  const el=document.getElementById('balanceMain');
+  const el=document.getElementById('resultBalance');
   const st=performance.now();
   function step(now){
     const p=Math.min((now-st)/dur,1);
@@ -471,63 +500,134 @@ function animBal(from,to,dur){
   requestAnimationFrame(step);
 }
 
+function flash(){
+  const f=document.getElementById('flashOverlay');
+  f.classList.remove('flash');
+  void f.offsetWidth;
+  f.classList.add('flash');
+}
+
+// 메인 마법
 function doMagic(){
-  const sender=document.getElementById('senderInput').value.trim();
+  const name=document.getElementById('nameInput').value.trim();
   const amount=getRaw();
 
-  if(!sender){
-    document.getElementById('senderInput').classList.add('error');
-    setTimeout(()=>document.getElementById('senderInput').classList.remove('error'),1500);
+  if(!name){
+    document.getElementById('nameInput').classList.add('error');
+    setTimeout(()=>document.getElementById('nameInput').classList.remove('error'),800);
     return;
   }
   if(!amount||amount<=0){
     amtInp.classList.add('error');
-    setTimeout(()=>amtInp.classList.remove('error'),1500);
+    setTimeout(()=>amtInp.classList.remove('error'),800);
     return;
   }
+
+  currentName=name;
+  if(!accountNumber) accountNumber=genAccount();
 
   const multiplied=amount*7;
   const oldBal=balance;
   balance+=multiplied;
 
-  closeModal();
+  // 화면 전환
+  document.getElementById('inputScreen').classList.add('hide');
 
   setTimeout(()=>{
-    // Popup
-    const pp=document.getElementById('multPopup');
-    pp.classList.remove('show');
-    void pp.offsetWidth;
-    pp.classList.add('show');
+    // 결과 화면 세팅
+    document.getElementById('accountNum').textContent=accountNumber;
+    document.getElementById('resultName').textContent=currentName+' 님의 통장';
+    document.getElementById('resultBalance').textContent=fmt(oldBal)+'원';
 
-    // Shake
-    const bm=document.getElementById('balanceMain');
-    bm.classList.remove('boom');
-    void bm.offsetWidth;
-    bm.classList.add('boom');
+    const rs=document.getElementById('resultScreen');
+    rs.style.display='flex';
+    requestAnimationFrame(()=>{
+      rs.classList.add('show');
+    });
 
-    // Animate balance
-    setTimeout(()=>animBal(oldBal,balance,900),200);
+    // 효과 시작
+    setTimeout(()=>{
+      flash();
 
-    // Effects
-    boom();
-    rainCoins();
+      // x7 팝업
+      const pp=document.getElementById('multPopup');
+      pp.classList.remove('show');
+      void pp.offsetWidth;
+      pp.classList.add('show');
 
-    // History
-    addHist(sender,amount,multiplied);
-  },400);
+      // 잔액 흔들기
+      const bm=document.getElementById('resultBalance');
+      bm.classList.remove('boom');
+      void bm.offsetWidth;
+      bm.classList.add('boom');
 
-  // Reset
+      // 잔액 애니메이션
+      setTimeout(()=>animBal(oldBal,balance,1200),300);
+
+      // 폭죽 + 코인
+      boom();
+      rainCoins();
+
+      // 거래내역 추가
+      addHist(currentName,amount,multiplied);
+    },500);
+  },450);
+
+  // 입력 초기화
   amtInp.value='';
-  document.getElementById('senderInput').value='';
+}
+
+// 한번 더
+function doAgain(){
+  const amount=prompt('추가 금액을 입력하세요 (숫자만)');
+  if(!amount)return;
+  const n=parseInt(amount.replace(/[^0-9]/g,''));
+  if(!n||n<=0)return;
+
+  const multiplied=n*7;
+  const oldBal=balance;
+  balance+=multiplied;
+
+  flash();
+  const pp=document.getElementById('multPopup');
+  pp.classList.remove('show');
+  void pp.offsetWidth;
+  pp.classList.add('show');
+
+  const bm=document.getElementById('resultBalance');
+  bm.classList.remove('boom');
+  void bm.offsetWidth;
+  bm.classList.add('boom');
+
+  setTimeout(()=>animBal(oldBal,balance,1200),300);
+  boom();
+  rainCoins();
+  addHist(currentName,n,multiplied);
+}
+
+// 처음으로
+function doReset(){
+  balance=0;
+  histData=[];
+  currentName='';
+  accountNumber='';
+  document.getElementById('resultScreen').classList.remove('show');
+  document.getElementById('resultScreen').style.display='none';
+  document.getElementById('inputScreen').classList.remove('hide');
+  document.getElementById('nameInput').value='';
+  amtInp.value='';
+  document.getElementById('historyList').innerHTML='';
 }
 
 function addHist(sender,orig,multi){
   const now=new Date();
   const mm=String(now.getMonth()+1).padStart(2,'0');
   const dd=String(now.getDate()).padStart(2,'0');
-  history.unshift({
+  const hh=String(now.getHours()).padStart(2,'0');
+  const mi=String(now.getMinutes()).padStart(2,'0');
+  histData.unshift({
     sender,orig,multi,balance,
-    date:`${mm}.${dd}`,
+    date:`${mm}.${dd} ${hh}:${mi}`,
     tag:'#뚝딱x7'
   });
   renderHist();
@@ -535,19 +635,15 @@ function addHist(sender,orig,multi){
 
 function renderHist(){
   const el=document.getElementById('historyList');
-  if(history.length===0){
-    el.innerHTML='<div class="no-history">아직 거래 내역이 없습니다</div>';
-    return;
-  }
-  el.innerHTML=history.map(h=>`
+  el.innerHTML=histData.map(h=>`
     <div class="history-item">
       <div class="hi-left">
         <span class="hi-date">${h.date}</span>
         <span class="hi-label">${h.sender}</span>
-        <span class="hi-tag">${h.tag}</span>
+        <span class="hi-tag">${h.tag} (${fmt(h.orig)}원)</span>
       </div>
       <div class="hi-right">
-        <span class="hi-amount plus">${fmt(h.multi)}원</span>
+        <span class="hi-amount plus">+${fmt(h.multi)}원</span>
         <span class="hi-balance">${fmt(h.balance)}원</span>
       </div>
     </div>
