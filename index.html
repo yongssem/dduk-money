@@ -126,6 +126,20 @@ html,body{
 }
 .magic-btn:active{background:#E6CF00;transform:scale(0.97)}
 
+.update-history{
+  margin-top:16px;
+  padding:0 14px;
+  border:1.5px solid #E8E8E8;
+  border-radius:10px;
+  color:#5A5A5A;
+  font-size:13px;
+}
+.update-history summary{padding:11px 0;cursor:pointer;color:#191919;font-weight:600}
+.update-history summary:focus-visible{outline:2px solid #191919;outline-offset:2px}
+.update-history time{font-weight:400;color:#5A5A5A}
+.update-history ul{margin:0 0 12px;padding-left:20px;line-height:1.6}
+.update-history [data-new]{margin-left:4px;color:#6B5400}
+
 /* ===== STEP 2: 결과 통장 화면 ===== */
 .result-screen{
   display:none;
@@ -360,6 +374,16 @@ html,body{
       <button class="quick-chip" onclick="addQuick(1000000)">+100만</button>
     </div>
     <button class="magic-btn" onclick="doMagic()">뚝딱! x7 채우기</button>
+    <details class="update-history" id="updateHistory">
+      <summary>업데이트 내역 · <time datetime="2026-12-02">2026.12.02</time><span data-new hidden>새 글</span></summary>
+      <ul>
+        <li>첫 화면에서 마지막 업데이트 날짜와 내역을 볼 수 있어요.</li>
+        <li>거래 내역에서 이름을 입력한 글자 그대로 표시해요.</li>
+      </ul>
+      <ul aria-label="2026년 4월 3일 업데이트">
+        <li><time datetime="2026-04-03">2026.04.03</time> · 금액을 7배로 채우고 가상 통장에서 거래 내역을 볼 수 있어요.</li>
+      </ul>
+    </details>
   </div>
 
   <!-- STEP 2: 결과 통장 화면 -->
@@ -406,6 +430,21 @@ let balance=0;
 let histData=[];
 let currentName='';
 let accountNumber='';
+
+const updateHistory=document.getElementById('updateHistory');
+const updateDate=updateHistory.querySelector('time').dateTime;
+const updateBadge=updateHistory.querySelector('[data-new]');
+const updateSeenKey='dduk-money-seen-update';
+try{
+  const seen=localStorage.getItem(updateSeenKey);
+  if(seen===null) localStorage.setItem(updateSeenKey,updateDate);
+  else updateBadge.hidden=seen===updateDate;
+}catch{}
+updateHistory.addEventListener('toggle',()=>{
+  if(!updateHistory.open)return;
+  updateBadge.hidden=true;
+  try{localStorage.setItem(updateSeenKey,updateDate)}catch{}
+});
 
 // 랜덤 계좌번호 생성
 function genAccount(){
@@ -639,7 +678,7 @@ function renderHist(){
     <div class="history-item">
       <div class="hi-left">
         <span class="hi-date">${h.date}</span>
-        <span class="hi-label">${h.sender}</span>
+        <span class="hi-label"></span>
         <span class="hi-tag">${h.tag} (${fmt(h.orig)}원)</span>
       </div>
       <div class="hi-right">
@@ -648,6 +687,9 @@ function renderHist(){
       </div>
     </div>
   `).join('');
+  el.querySelectorAll('.hi-label').forEach((label,index)=>{
+    label.textContent=histData[index].sender;
+  });
 }
 </script>
 </body>
